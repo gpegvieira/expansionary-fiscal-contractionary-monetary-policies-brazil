@@ -2,7 +2,7 @@
 name = "br-dsge-mix"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = ["numpy", "pandas", "scipy", "pyarrow", "statsmodels"]
+dependencies = ["numpy", "pandas", "scipy", "pyarrow", "statsmodels", "h5py"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
