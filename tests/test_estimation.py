@@ -2,7 +2,7 @@
 import sqlite3
 import pytest
 
-from src.estimation2 import (
+from src.estimation import (
     brooks_gelman_rubin,
     historical_shock_decomposition,
     kalman_smoother,
@@ -11,25 +11,25 @@ from src.estimation2 import (
     log_prior,
     make_log_posterior,
 )
-from src.estimation2.rwmh import rwmh, rwmh_chains
-from src.estimation2.pipeline import (
+from src.estimation.rwmh import rwmh, rwmh_chains
+from src.estimation.pipeline import (
     run_empirical_estimation,
     run_historical_analysis,
     save_empirical_artifacts,
     save_historical_artifacts,
 )
-from src.estimation2.parameter_setup import (
+from src.estimation.parameter_setup import (
     CalibrationValues,
     build_estimation_priors,
     prepare_estimation,
 )
-from src.estimation2.kalman import StateSpace as RootStateSpace, kalman_filter
-from src.estimation2 import effective_sample_size
-from src.estimation2.priors import Prior
+from src.estimation.kalman import StateSpace as RootStateSpace, kalman_filter
+from src.estimation import effective_sample_size
+from src.estimation.priors import Prior
 
 
 def test_canonical_br_dsge_mix_namespace_is_available():
-    from br_dsge_mix.estimation2 import StateSpace, rwmh
+    from br_dsge_mix.estimation import StateSpace, rwmh
 
     assert StateSpace is not None
     assert callable(rwmh)
@@ -275,7 +275,7 @@ def test_multivariate_1d_observation_is_rejected():
         raise AssertionError("Y 1D deve ser rejeitado para mais de uma observavel")
 
 
-def test_estimation2_persists_state_space_samples(tmp_path):
+def test_estimation_persists_state_space_samples(tmp_path):
     def log_post(theta):
         return -0.5 * np.dot(theta, theta)
 
@@ -306,7 +306,7 @@ def test_estimation2_persists_state_space_samples(tmp_path):
         assert np.allclose(h5["state_space/0/T"][()], ss.T)
 
 
-def test_estimation2_historical_artifacts(tmp_path):
+def test_estimation_historical_artifacts(tmp_path):
     ss = StateSpace()
     ss.T = np.array([[0.8]])
     ss.R = np.array([[1.0, 0.5]])
